@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduMaster Study Platform</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#1e293b;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+padding:15px;
+background:#111827;
+}
+
+button{
+padding:10px 18px;
+border:none;
+border-radius:8px;
+background:#6366f1;
+color:white;
+cursor:pointer;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.answer{
+display:none;
+margin-top:8px;
+color:#cbd5e1;
+}
+
+.search{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:none;
+margin-bottom:20px;
+}
+
+.daily{
+background:#f59e0b;
+color:black;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>📚 EduMaster Learning Platform</header>
+
+<nav>
+<button onclick="generateMath()">Maths</button>
+<button onclick="showScience()">Science</button>
+<button onclick="quizPage()">Quiz</button>
+</nav>
+
+<div class="container">
+
+<div class="daily" id="daily"></div>
+
+<input class="search" placeholder="Search questions..." onkeyup="searchQ(this.value)">
+
+<div id="content"></div>
+
+</div>
+
+<script>
+
+// DAILY QUESTION
+function dailyQuestion(){
+
+let a=Math.floor(Math.random()*100)+20
+let b=Math.floor(Math.random()*50)+10
+
+document.getElementById("daily").innerHTML=
+"🔥 Daily Question: "+a+" × "+b+" = ?"
+
+}
+
+dailyQuestion()
+
+
+
+// MATH QUESTIONS
+function generateMath(){
+
+let html=""
+
+for(let i=1;i<=100;i++){
+
+let a=Math.floor(Math.random()*80)+10
+let b=Math.floor(Math.random()*60)+10
+let ans=a*b
+
+html+=`
+<div class="card question">
+<b>Question ${i}</b><br>
+Solve: ${a} × ${b}
+<br>
+<button onclick="toggleAnswer('a${i}')">Show Answer</button>
+<div class="answer" id="a${i}">
+Answer: ${ans}
+</div>
+</div>
+`
+
+}
+
+document.getElementById("content").innerHTML=html
+
+}
+
+
+
+// SCIENCE TOPICS
+function showScience(){
+
+document.getElementById("content").innerHTML=`
+
+<div class="card">Class 6: Motion, Light, Magnets</div>
+<div class="card">Class 7: Heat, Acids & Bases</div>
+<div class="card">Class 8: Force, Cells</div>
+<div class="card">Class 9: Atoms, Laws of Motion</div>
+<div class="card">Class 10: Electricity, Chemical Reactions</div>
+<div class="card">Class 11: Thermodynamics, Cell Biology</div>
+<div class="card">Class 12: Electrostatics, Organic Chemistry</div>
+
+`
+
+}
+
+
+
+// QUIZ PAGE
+function quizPage(){
+
+document.getElementById("content").innerHTML=`
+
+<div class="card">
+
+<h2>Quick Quiz</h2>
+
+<p>12 × 12 = ?</p>
+<input id="q1">
+
+<p>15 × 4 = ?</p>
+<input id="q2">
+
+<p>81 ÷ 9 = ?</p>
+<input id="q3">
+
+<br><br>
+
+<button onclick="checkQuiz()">Submit</button>
+
+<div id="score"></div>
+
+</div>
+
+`
+
+}
+
+
+
+// CHECK QUIZ
+function checkQuiz(){
+
+let score=0
+
+if(document.getElementById("q1").value==144) score++
+if(document.getElementById("q2").value==60) score++
+if(document.getElementById("q3").value==9) score++
+
+document.getElementById("score").innerHTML="Score: "+score+"/3"
+
+}
+
+
+
+// TOGGLE ANSWER
+function toggleAnswer(id){
+
+let x=document.getElementById(id)
+
+x.style.display=x.style.display=="block"?"none":"block"
+
+}
+
+
+
+// SEARCH
+function searchQ(text){
+
+text=text.toLowerCase()
+
+let q=document.getElementsByClassName("question")
+
+for(let i=0;i<q.length;i++){
+
+let t=q[i].innerText.toLowerCase()
+
+q[i].style.display=t.includes(text)?"block":"none"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
